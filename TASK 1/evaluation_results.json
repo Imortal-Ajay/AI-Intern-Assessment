@@ -1,0 +1,327 @@
+[
+    {
+        "question": "What are query parameters?",
+        "expected_answer": "Query parameters are key-value pairs passed in the URL after the ? character.",
+        "generated_answer": "I'm happy to help you with your question about Query Parameters in FastAPI. However, I don't see a question provided in the text. Could you please provide the question you'd like me to answer? I'll do my best to answer it based on the documentation provided.",
+        "rewritten_query": "\"Query Parameters in FastAPI\"",
+        "citations": [
+            "data\\tutorial\\query-params-str-validations.md",
+            "data\\tutorial\\query-params-str-validations.md",
+            "data\\tutorial\\query-params-str-validations.md",
+            "data\\tutorial\\path-params-numeric-validations.md",
+            "data\\tutorial\\query-params.md"
+        ]
+    },
+    {
+        "question": "How do path parameters work?",
+        "expected_answer": "Path parameters are values embedded directly in the URL path and are converted to the declared Python type.",
+        "generated_answer": "You can declare path parameters with types using standard Python type annotations. For example:\n\n```python\nfrom fastapi import FastAPI\n\napp = FastAPI()\n\n@app.get(\"/items/{item_id}\")\nasync def read_item(item_id: int):\n    return {\"item_id\": item_id}\n```\n\nIn this case, `item_id` is declared to be an `int`.",
+        "rewritten_query": "How do I pass values to a route using path parameters in FastAPI?",
+        "citations": [
+            "data\\release-notes.md",
+            "data\\how-to\\extending-openapi.md",
+            "data\\tutorial\\path-params.md",
+            "data\\tutorial\\query-params.md",
+            "data\\tutorial\\path-operation-configuration.md"
+        ]
+    },
+    {
+        "question": "What are default values for query parameters?",
+        "expected_answer": "Query parameters can have default values, making them optional if no value is supplied.",
+        "generated_answer": "According to the documentation, you can specify default values for query parameters by using the `Query` function with the `default` parameter.\n\nFor example:\n\n```Python\nq: str | None = Query(default=None)\n```\n\nThis makes the parameter optional, with a default value of `None`.\n\nAlternatively, you can use the `Annotated` type to declare the default value explicitly:\n\n```Python\nq: Annotated[str | None, Query()] = \"rick\"\n```\n\nOr, in older code bases:\n\n```Python\nq: str = Query(default=\"rick\")\n```\n\nNote that using `Query` with a default parameter is not allowed, so you would use the actual default value of the function parameter instead.",
+        "rewritten_query": "How to specify default values for query parameters?",
+        "citations": [
+            "data\\tutorial\\query-params-str-validations.md",
+            "data\\tutorial\\query-params.md",
+            "data\\tutorial\\query-params.md",
+            "data\\tutorial\\query-params-str-validations.md",
+            "data\\tutorial\\query-params-str-validations.md"
+        ]
+    },
+    {
+        "question": "How can query parameters be optional?",
+        "expected_answer": "Assigning a default value such as None makes a query parameter optional.",
+        "generated_answer": "Yes, query parameters can be made optional in a FastAPI route. You can set a default value of `None` for the query parameter, like this:\n\n```Python\nfrom fastapi import Query\n\n@app.get(\"/items/{item_id}\")\ndef main(\n    item_id: int = Path(gt=0),\n    query: str = Query(None),  # Optional query parameter with default value None\n):\n    return {\"message\": \"Hello World\"}\n```\n\nIn this example, the `query` parameter is optional and can be omitted from the URL. If it is provided, its value will be validated against the maximum length of 10 characters.",
+        "rewritten_query": "\"Can query parameters be made optional in a FastAPI route?\"",
+        "citations": [
+            "data\\tutorial\\query-params.md",
+            "data\\release-notes.md",
+            "data\\tutorial\\query-params-str-validations.md",
+            "data\\tutorial\\dependencies\\classes-as-dependencies.md",
+            "data\\release-notes.md"
+        ]
+    },
+    {
+        "question": "How do you declare multiple values for a query parameter?",
+        "expected_answer": "Declare the parameter as a list so FastAPI accepts repeated query parameters.",
+        "generated_answer": "I couldn't find that information in the documentation.",
+        "rewritten_query": "\"Passing multiple values as a single query parameter in FastAPI\"",
+        "citations": [
+            "data\\tutorial\\query-params.md",
+            "data\\release-notes.md",
+            "data\\release-notes.md",
+            "data\\release-notes.md",
+            "data\\tutorial\\query-params-str-validations.md"
+        ]
+    },
+    {
+        "question": "What is dependency injection in FastAPI?",
+        "expected_answer": "Dependencies allow reusable logic to be shared across path operations.",
+        "generated_answer": "According to the documentation, to use dependency injection in FastAPI, you can declare your dependencies and then inject them into your path operation functions. This is done using the `@app.dependency` decorator or by registering your dependencies with the `FastAPI` application.\n\nFor example:\n```python\nfrom fastapi import FastAPI\n\napp = FastAPI()\n\n@app.dependency()\nasync def get_db():\n    # database connection logic\n    pass\n\n@app.get(\"/\")\nasync def read_root(db: db.DATABASE):\n    return {\"message\": \"Hello World\"}\n```\nIn this example, the `get_db` function is registered as a dependency and injected into the `read_root` path operation function.",
+        "rewritten_query": "How to use dependency injection in FastAPI?",
+        "citations": [
+            "data\\tutorial\\dependencies\\index.md",
+            "data\\tutorial\\dependencies\\index.md",
+            "data\\tutorial\\dependencies\\index.md",
+            "data\\alternatives.md",
+            "data\\tutorial\\dependencies\\index.md"
+        ]
+    },
+    {
+        "question": "What is FastAPI's automatic documentation feature?",
+        "expected_answer": "FastAPI automatically generates interactive OpenAPI documentation.",
+        "generated_answer": "To enable automatic API documentation for a FastAPI application, run the `fastapi` command with the `dev` mode:\n\n```console\n$ fastapi dev\n```\n\nThis will start the development server and automatically update the interactive API documentation. You can then access the documentation at [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs).",
+        "rewritten_query": "How to enable automatic API documentation for a FastAPI application?",
+        "citations": [
+            "data\\advanced\\openapi-callbacks.md",
+            "data\\index.md",
+            "data\\advanced\\sub-applications.md",
+            "data\\python-types.md",
+            "data\\alternatives.md"
+        ]
+    },
+    {
+        "question": "What is request validation?",
+        "expected_answer": "FastAPI validates incoming request data using Python type hints and Pydantic models.",
+        "generated_answer": "According to the documentation, FastAPI performs request validation automatically when you declare parameters with their types. It validates that data, converts it, and generates documentation for your API automatically. However, if you access the `Request` object directly, data from it won't be validated, converted, or documented by FastAPI.",
+        "rewritten_query": "How does FastAPI perform request validation?",
+        "citations": [
+            "data\\release-notes.md",
+            "data\\tutorial\\body-multiple-params.md",
+            "data\\advanced\\path-operation-advanced-configuration.md",
+            "data\\advanced\\using-request-directly.md",
+            "data\\alternatives.md"
+        ]
+    },
+    {
+        "question": "What are response models?",
+        "expected_answer": "Response models define and validate the structure of returned data.",
+        "generated_answer": "You can define custom response models in FastAPI by using the `response_model` parameter. \n\nFor example:\n\n```python\nfrom pydantic import BaseModel\n\nclass Item(BaseModel):\n    id: int\n    title: str\n\n@app.get(\"/items/{item_id}\")\nasync def read_item(item_id: int, response_model=Item):\n    # ...\n```\n\nIn this example, `response_model` is set to `Item`, which means that FastAPI will use the JSON Schema from the `Item` model to validate the response.",
+        "rewritten_query": "How to define custom response models in FastAPI?",
+        "citations": [
+            "data\\advanced\\additional-responses.md",
+            "data\\advanced\\additional-responses.md",
+            "data\\reference\\responses.md",
+            "data\\release-notes.md",
+            "data\\release-notes.md"
+        ]
+    },
+    {
+        "question": "How do background tasks work?",
+        "expected_answer": "Background tasks execute operations after returning a response.",
+        "generated_answer": "According to the documentation, background tasks are implemented by declaring a parameter in a path operation function or dependency function with the type `BackgroundTasks`. This allows you to schedule the execution of background tasks after the response is sent. The resources for background tasks should be created inside the background task itself, and used internally only data that doesn't depend on the resources of dependencies with `yield`.",
+        "rewritten_query": "How are background tasks implemented in FastAPI?",
+        "citations": [
+            "data\\reference\\background.md",
+            "data\\reference\\background.md",
+            "data\\advanced\\advanced-dependencies.md",
+            "data\\advanced\\advanced-dependencies.md",
+            "data\\tutorial\\background-tasks.md"
+        ]
+    },
+    {
+        "question": "How do cookies work in FastAPI?",
+        "expected_answer": "Cookies can be read from requests and added to responses using FastAPI utilities.",
+        "generated_answer": "According to the documentation, cookie management works as follows:\n\n1. To declare cookies, you need to use `Cookie`, because otherwise the parameters would be interpreted as query parameters.\n2. You can declare a parameter of type `Response` in your *path operation function* and set cookies in that *temporary* response object.\n3. FastAPI will use that *temporary* response to extract the cookies (also headers and status code), and will put them in the final response that contains the value you returned, filtered by any `response_model`.\n4. You can also declare the `Response` parameter in dependencies, and set cookies (and headers) in them.\n5. When returning a `Response` directly in your code, you can create cookies by setting them in the response object before returning it.\n\nThat's all the information provided about cookie management in FastAPI according to the documentation.",
+        "rewritten_query": "How does cookie management work in FastAPI?",
+        "citations": [
+            "data\\tutorial\\cookie-params.md",
+            "data\\advanced\\response-cookies.md",
+            "data\\advanced\\response-cookies.md",
+            "data\\advanced\\response-cookies.md",
+            "data\\reference\\parameters.md"
+        ]
+    },
+    {
+        "question": "How are headers declared?",
+        "expected_answer": "Headers are declared similarly to query parameters using Header().",
+        "generated_answer": "You can declare HTTP headers in FastAPI using the `Header` function, following the same common pattern as `Query`, `Path`, and `Cookie`.",
+        "rewritten_query": "\"Declaring HTTP Headers in FastAPI\"",
+        "citations": [
+            "data\\tutorial\\header-params.md",
+            "data\\tutorial\\cors.md",
+            "data\\advanced\\using-request-directly.md",
+            "data\\advanced\\behind-a-proxy.md",
+            "data\\advanced\\behind-a-proxy.md"
+        ]
+    },
+    {
+        "question": "What are security dependencies?",
+        "expected_answer": "Security dependencies implement authentication and authorization logic.",
+        "generated_answer": "According to the documentation, you can handle security dependencies in a FastAPI application by using `Security()` instead of `Depends()`. This allows you to declare OAuth2 scopes and other security mechanisms. You can import `Security()` from `fastapi.security` and use it to define your security dependables.",
+        "rewritten_query": "How to handle security dependencies in a FastAPI application?",
+        "citations": [
+            "data\\reference\\dependencies.md",
+            "data\\reference\\dependencies.md",
+            "data\\reference\\security\\index.md",
+            "data\\reference\\security\\index.md",
+            "data\\tutorial\\security\\get-current-user.md"
+        ]
+    },
+    {
+        "question": "How are file uploads handled?",
+        "expected_answer": "FastAPI supports file uploads using UploadFile and File.",
+        "generated_answer": "File uploads are handled by using the `UploadFile` class, which can be imported directly from `fastapi`. This allows you to define path operation function parameters to receive files from the request.",
+        "rewritten_query": "How are file uploads handled in a FastAPI application?",
+        "citations": [
+            "data\\tutorial\\request-files.md",
+            "data\\deployment\\docker.md",
+            "data\\reference\\uploadfile.md",
+            "data\\reference\\uploadfile.md",
+            "data\\release-notes.md"
+        ]
+    },
+    {
+        "question": "How do forms work?",
+        "expected_answer": "Form data is declared using Form.",
+        "generated_answer": "You can use `File` and `Form` together when you need to receive data and files in the same request.",
+        "rewritten_query": "How does form submission work in FastAPI?",
+        "citations": [
+            "data\\tutorial\\request-form-models.md",
+            "data\\tutorial\\request-forms-and-files.md",
+            "data\\tutorial\\request-forms.md",
+            "data\\release-notes.md",
+            "data\\release-notes.md"
+        ]
+    },
+    {
+        "question": "What are status codes?",
+        "expected_answer": "Status codes indicate the outcome of an HTTP request.",
+        "generated_answer": "You can import the `status` module from `fastapi` and use its named constants (variables) with integer status codes. For example:\n\n```python\nfrom fastapi import status\n```\n\nIt contains a group of named constants (variables) with integer status codes, such as:\n\n* 200: `status.HTTP_200_OK`\n* 403: `status.HTTP_403_FORBIDDEN`\n* etc.\n\nYou can use these constants to set the HTTP status code in your FastAPI application.",
+        "rewritten_query": "How to use HTTP Status Codes in a FastAPI Application?",
+        "citations": [
+            "data\\reference\\status.md",
+            "data\\reference\\status.md",
+            "data\\tutorial\\response-status-code.md",
+            "data\\advanced\\additional-status-codes.md",
+            "data\\how-to\\authentication-error-status-code.md"
+        ]
+    },
+    {
+        "question": "How do response headers work?",
+        "expected_answer": "Response headers provide metadata returned to the client.",
+        "generated_answer": "You can declare a parameter of type `Response` in your path operation function and set headers in that temporary response object.\n\nOr, you can create a response as described in [Return a Response Directly](response-directly.md) and pass the headers as an additional parameter.\n\nTo see all the available parameters and options, check the documentation in Starlette: https://www.starlette.dev/responses/#set-cookie.",
+        "rewritten_query": "How do I set or access specific response headers in a FastAPI endpoint?",
+        "citations": [
+            "data\\advanced\\response-headers.md",
+            "data\\advanced\\response-headers.md",
+            "data\\advanced\\response-headers.md",
+            "data\\advanced\\response-cookies.md",
+            "data\\advanced\\response-cookies.md"
+        ]
+    },
+    {
+        "question": "How do middleware components work?",
+        "expected_answer": "Middleware executes before and after each request.",
+        "generated_answer": "According to the documentation, middleware components function by:\n\n1. Taking each request that comes to the application.\n2. Doing something to that request or running any needed code.\n3. Passing the request to be processed by the rest of the application (by some path operation).\n4. Taking the response generated by the application (by some path operation).\n5. Doing something to that response or running any needed code.\n6. Returning the response.\n\nThis process happens for every request and response in the application, allowing middleware components to modify or extend the behavior of the application without modifying its underlying code.",
+        "rewritten_query": "How do middleware components function in a FastAPI application?",
+        "citations": [
+            "data\\tutorial\\middleware.md",
+            "data\\tutorial\\middleware.md",
+            "data\\advanced\\middleware.md",
+            "data\\tutorial\\middleware.md",
+            "data\\advanced\\middleware.md"
+        ]
+    },
+    {
+        "question": "How do query parameters and path parameters differ?",
+        "expected_answer": "Path parameters identify resources in the URL path while query parameters provide optional filtering or configuration.",
+        "generated_answer": "According to the documentation, query parameters and path parameters work together in FastAPI. When you declare multiple path parameters and query parameters at the same time, FastAPI knows which is which and detects them by name.\n\nYou can declare both path parameters and query parameters without declaring them in a specific order. The order of declaration does not matter for FastAPI.\n\nFor example:\n\n```python\nfrom fastapi import Path, Query\n\n@app.get(\"/items/\")\nasync def read_items(\n    skip: int = Query(0),\n    limit: int = Query(10)\n):\n```\n\nIn this example, `skip` is a query parameter and `limit` is also a query parameter. The order of declaration does not matter.\n\nSimilarly, you can declare path parameters without declaring them in a specific order:\n\n```python\nfrom fastapi import Path\n\n@app.get(\"/items/{item_id}\")\nasync def read_item(\n    item_id: int = Path(...),\n):\n```\n\nIn this example, `item_id` is a path parameter. The `...` indicates that it is required.\n\nNote that you can also declare default values for query parameters and path parameters using the `Query` and `Path` annotations, respectively.",
+        "rewritten_query": "How do query parameters and path parameters work in FastAPI?",
+        "citations": [
+            "data\\tutorial\\query-params.md",
+            "data\\release-notes.md",
+            "data\\tutorial\\path-params-numeric-validations.md",
+            "data\\tutorial\\path-params-numeric-validations.md",
+            "data\\tutorial\\query-params.md"
+        ]
+    },
+    {
+        "question": "How do dependencies improve request handling together with validation?",
+        "expected_answer": "Dependencies encapsulate reusable logic while validation ensures incoming data is correct.",
+        "generated_answer": "According to the documentation, Dependency Injection improves request handling and validation by:\n\n* Allowing dependencies to require data from requests and augmenting path operation constraints and automatic documentation.\n* Providing automatic validation even for path operation parameters defined in dependencies.\n* Supporting complex user authentication systems, database connections, etc.\n\nThis means that with Dependency Injection, FastAPI can automatically handle the validation of request data and ensure that the correct dependencies are injected before handling the request.",
+        "rewritten_query": "How does dependency injection improve request handling and validation?",
+        "citations": [
+            "data\\alternatives.md",
+            "data\\features.md",
+            "data\\features.md",
+            "data\\tutorial\\dependencies\\index.md",
+            "data\\tutorial\\dependencies\\sub-dependencies.md"
+        ]
+    },
+    {
+        "question": "How do response models and status codes work together?",
+        "expected_answer": "Response models validate returned data while status codes describe the request outcome.",
+        "generated_answer": "According to the documentation, response models and HTTP status codes interact in the following way: \n\n* If a `response_model` is declared, it will still be used to filter and convert the object returned.\n* The `status_code` parameter receives a number with the HTTP status code.\n* FastAPI will use that temporary response to extract the status code (also cookies and headers), and will put them in the final response that contains the value returned, filtered by any `response_model`.",
+        "rewritten_query": "How do response models and HTTP status codes interact?",
+        "citations": [
+            "data\\tutorial\\response-status-code.md",
+            "data\\tutorial\\response-status-code.md",
+            "data\\advanced\\response-change-status-code.md",
+            "data\\advanced\\response-change-status-code.md",
+            "data\\tutorial\\response-status-code.md"
+        ]
+    },
+    {
+        "question": "How are forms and file uploads processed together?",
+        "expected_answer": "FastAPI supports handling forms and uploaded files in the same endpoint.",
+        "generated_answer": "You can declare multiple `File` and `Form` parameters in a *path operation*. Use `File` and `Form` together when you need to receive data and files in the same request.",
+        "rewritten_query": "How to handle form data and file uploads simultaneously in a FastAPI application?",
+        "citations": [
+            "data\\tutorial\\request-forms-and-files.md",
+            "data\\tutorial\\request-forms-and-files.md",
+            "data\\tutorial\\request-files.md",
+            "data\\tutorial\\request-forms-and-files.md",
+            "data\\tutorial\\request-files.md"
+        ]
+    },
+    {
+        "question": "How do headers, cookies and query parameters differ?",
+        "expected_answer": "Headers, cookies and query parameters each provide request information through different parts of an HTTP request.",
+        "generated_answer": "According to the documentation, you can distinguish between request headers, cookies, and query parameters by using the corresponding parameter classes:\n\n- For headers: `Header`\n- For cookies: `Cookie`\n- For query parameters: `Query`\n\nUsing these classes will ensure that the parameters are interpreted correctly.",
+        "rewritten_query": "How to distinguish between request headers, cookies, and query parameters?",
+        "citations": [
+            "data\\tutorial\\header-params.md",
+            "data\\tutorial\\header-params.md",
+            "data\\tutorial\\header-params.md",
+            "data\\tutorial\\cookie-params.md",
+            "data\\tutorial\\cookie-params.md"
+        ]
+    },
+    {
+        "question": "Who invented FastAPI?",
+        "expected_answer": "I couldn't find that information in the documentation.",
+        "generated_answer": "According to the documentation, the creator of FastAPI is Tom Christie, who also created Starlette and Uvicorn.",
+        "rewritten_query": "\"FastAPI creator\"",
+        "citations": [
+            "data\\alternatives.md",
+            "data\\history-design-future.md",
+            "data\\about\\index.md",
+            "data\\about\\index.md",
+            "data\\alternatives.md"
+        ]
+    },
+    {
+        "question": "What is Elon Musk's age?",
+        "expected_answer": "I couldn't find that information in the documentation.",
+        "generated_answer": "I couldn't find that information in the documentation.",
+        "rewritten_query": "How old is Elon Musk?",
+        "citations": [
+            "data\\advanced\\additional-responses.md",
+            "data\\advanced\\additional-responses.md",
+            "data\\tutorial\\schema-extra-example.md",
+            "data\\how-to\\migrate-from-pydantic-v1-to-pydantic-v2.md",
+            "data\\release-notes.md"
+        ]
+    }
+]

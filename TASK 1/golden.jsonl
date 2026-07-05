@@ -1,0 +1,25 @@
+{"question":"What are query parameters?","answer":"Query parameters are key-value pairs passed in the URL after the ? character.","type":"single"}
+{"question":"How do path parameters work?","answer":"Path parameters are values embedded directly in the URL path and are converted to the declared Python type.","type":"single"}
+{"question":"What are default values for query parameters?","answer":"Query parameters can have default values, making them optional if no value is supplied.","type":"single"}
+{"question":"How can query parameters be optional?","answer":"Assigning a default value such as None makes a query parameter optional.","type":"single"}
+{"question":"How do you declare multiple values for a query parameter?","answer":"Declare the parameter as a list so FastAPI accepts repeated query parameters.","type":"single"}
+{"question":"What is dependency injection in FastAPI?","answer":"Dependencies allow reusable logic to be shared across path operations.","type":"single"}
+{"question":"What is FastAPI's automatic documentation feature?","answer":"FastAPI automatically generates interactive OpenAPI documentation.","type":"single"}
+{"question":"What is request validation?","answer":"FastAPI validates incoming request data using Python type hints and Pydantic models.","type":"single"}
+{"question":"What are response models?","answer":"Response models define and validate the structure of returned data.","type":"single"}
+{"question":"How do background tasks work?","answer":"Background tasks execute operations after returning a response.","type":"single"}
+{"question":"How do cookies work in FastAPI?","answer":"Cookies can be read from requests and added to responses using FastAPI utilities.","type":"single"}
+{"question":"How are headers declared?","answer":"Headers are declared similarly to query parameters using Header().","type":"single"}
+{"question":"What are security dependencies?","answer":"Security dependencies implement authentication and authorization logic.","type":"single"}
+{"question":"How are file uploads handled?","answer":"FastAPI supports file uploads using UploadFile and File.","type":"single"}
+{"question":"How do forms work?","answer":"Form data is declared using Form.","type":"single"}
+{"question":"What are status codes?","answer":"Status codes indicate the outcome of an HTTP request.","type":"single"}
+{"question":"How do response headers work?","answer":"Response headers provide metadata returned to the client.","type":"single"}
+{"question":"How do middleware components work?","answer":"Middleware executes before and after each request.","type":"single"}
+{"question":"How do query parameters and path parameters differ?","answer":"Path parameters identify resources in the URL path while query parameters provide optional filtering or configuration.","type":"multi"}
+{"question":"How do dependencies improve request handling together with validation?","answer":"Dependencies encapsulate reusable logic while validation ensures incoming data is correct.","type":"multi"}
+{"question":"How do response models and status codes work together?","answer":"Response models validate returned data while status codes describe the request outcome.","type":"multi"}
+{"question":"How are forms and file uploads processed together?","answer":"FastAPI supports handling forms and uploaded files in the same endpoint.","type":"multi"}
+{"question":"How do headers, cookies and query parameters differ?","answer":"Headers, cookies and query parameters each provide request information through different parts of an HTTP request.","type":"multi"}
+{"question":"Who invented FastAPI?","answer":"I couldn't find that information in the documentation.","type":"unanswerable"}
+{"question":"What is Elon Musk's age?","answer":"I couldn't find that information in the documentation.","type":"unanswerable"}
