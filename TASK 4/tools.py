@@ -44,23 +44,25 @@ def rag_tool(question):
 # TASK 3
 # =====================================================
 
+TASK3_PATH = os.path.abspath(os.path.join(BASE_DIR, "..", "task 3"))
+
 def run_sql(query):
 
     try:
+        if TASK3_PATH not in sys.path:
+            sys.path.insert(0, TASK3_PATH)
 
-        result = subprocess.run(
-            [
-                sys.executable,
-                os.path.abspath(
-                    os.path.join(BASE_DIR, "..", "TASK 3", "server.py")
-                )
-            ],
-            capture_output=True,
-            text=True,
-            timeout=10
-        )
-
-        return result.stdout if result.stdout else "Query executed."
+        import server
+        res = server.run_query(query)
+        if isinstance(res, dict) and "error" in res:
+            return f"Database Error: {res['error']}"
+        
+        # Format the rows nicely
+        if isinstance(res, list):
+            if len(res) == 0:
+                return "No rows returned."
+            return "\n".join(str(row) for row in res)
+        return str(res)
 
     except Exception as e:
         return str(e)

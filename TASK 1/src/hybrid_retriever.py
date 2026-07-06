@@ -20,8 +20,11 @@ embeddings = HuggingFaceEmbeddings(
 # Chroma Vector Store
 # =====================================================
 
+# Resolve absolute paths relative to this file's location
+TASK1_DIR = Path(__file__).resolve().parent.parent
+
 vectorstore = Chroma(
-    persist_directory="./chroma_db",
+    persist_directory=str(TASK1_DIR / "chroma_db"),
     embedding_function=embeddings,
     collection_name="fastapi_docs",
 )
@@ -32,7 +35,7 @@ vectorstore = Chroma(
 
 docs = []
 
-for file in Path("data").rglob("*.md"):
+for file in (TASK1_DIR / "data").rglob("*.md"):
     try:
         loader = TextLoader(
             str(file),

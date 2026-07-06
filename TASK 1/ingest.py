@@ -5,11 +5,13 @@ from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_huggingface import HuggingFaceEmbeddings
 from langchain_chroma import Chroma
 
+TASK1_DIR = Path(__file__).resolve().parent
+
 print("Loading markdown files...")
 
 docs = []
 
-for file in Path("data").rglob("*.md"):
+for file in (TASK1_DIR / "data").rglob("*.md"):
     loader = TextLoader(str(file), encoding="utf-8")
     docs.extend(loader.load())
 
@@ -32,7 +34,7 @@ vectorstore = Chroma.from_documents(
     documents=chunks,
     embedding=embeddings,
     collection_name="fastapi_docs",
-    persist_directory="./chroma_db",
+    persist_directory=str(TASK1_DIR / "chroma_db"),
 )
 
-print("✅ Vector database created successfully!")
+print("[OK] Vector database created successfully!")

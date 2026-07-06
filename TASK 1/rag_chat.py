@@ -10,7 +10,9 @@ anthropic_client = Anthropic(
     api_key=os.getenv("ANTHROPIC_API_KEY")
 )
 
-db = chromadb.PersistentClient(path="./chroma_db")
+from pathlib import Path
+TASK1_DIR = Path(__file__).resolve().parent
+db = chromadb.PersistentClient(path=str(TASK1_DIR / "chroma_db"))
 
 collection = db.get_collection("fastapi_docs")
 

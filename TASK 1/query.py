@@ -1,7 +1,9 @@
 import chromadb
 from sentence_transformers import SentenceTransformer
 
-client = chromadb.PersistentClient(path="./chroma_db")
+from pathlib import Path
+TASK1_DIR = Path(__file__).resolve().parent
+client = chromadb.PersistentClient(path=str(TASK1_DIR / "chroma_db"))
 
 collection = client.get_collection("fastapi_docs")
 
